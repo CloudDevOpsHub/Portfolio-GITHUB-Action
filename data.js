@@ -11,7 +11,7 @@ window.PORTFOLIO = {
 
   // ---------- 1. ABOUT YOU ----------
   github: "YOUR_GITHUB_USERNAME",          // exactly as in github.com/<username>
-  name: "Your Full Name",
+  name: "vikasssss",
   role: "Cloud & DevOps Engineer",
   tagline: "Multi-Cloud (AWS · Azure · GCP) + DevOps + AI",
   location: "Indore, India",
