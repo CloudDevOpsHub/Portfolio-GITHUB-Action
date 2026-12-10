@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud & DevOps Portfolio</title>
+<meta name="description" content="Cloud & DevOps Engineer portfolio: Multi-Cloud (AWS, Azure, GCP) + DevOps + AI">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0b0f; --bg2:#121318; --card:#16171d; --line:#2a2d36;
+  --text:#e5e7eb; --muted:#9aa3b2; --white:#ffffff;
+  --or:#f0812e; --or2:#f5a524; --green:#7ee0a1; --blue:#5b8def; --purple:#8b6cf0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit','Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:16px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.alt{background:var(--bg2)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(13,11,15,.85);backdrop-filter:blur(10px);border-bottom:1px solid #1d1f26}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-weight:800;font-size:18px;color:var(--white)}
+.brand span{color:var(--or)}
+.nav-links{display:flex;gap:22px;font-size:15px;color:var(--muted)}
+.nav-links a:hover{color:var(--white)}
+
+/* hero */
+.hero{background:radial-gradient(circle at 15% 0%,rgba(255,122,48,.18),transparent 45%),radial-gradient(circle at 90% 20%,rgba(120,80,255,.12),transparent 40%),var(--bg);padding:64px 0 56px;border-bottom:1px solid #22252c}
+.hero-grid{display:grid;grid-template-columns:240px 1fr;gap:44px;align-items:center}
+.avatar{width:240px;height:240px;border-radius:50%;object-fit:cover;border:3px solid var(--or);box-shadow:0 0 0 14px rgba(255,255,255,.03);background:#1a1c22}
+.pill{display:inline-block;background:linear-gradient(90deg,#f26b21,#f5a524);color:#1a0d00;font-weight:800;font-size:13px;letter-spacing:.05em;padding:7px 18px;border-radius:999px;margin-bottom:16px}
+.pill-green{background:linear-gradient(90deg,#4fb58a,#5b8def);color:#08130e}
+h1{font-size:54px;line-height:1.1;font-weight:800;color:var(--white);margin-bottom:10px}
+.grad{background:linear-gradient(90deg,#ff8a00,#ffc14d 45%,#00c2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:22px;font-weight:700;color:var(--or);margin-bottom:6px}
+.tagline{font-size:17px;color:#cfd4dc;margin-bottom:6px}
+.loc{font-size:15px;color:var(--muted);margin-bottom:22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:11px 20px;border-radius:10px;font-weight:700;font-size:15px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-main{background:linear-gradient(90deg,#ff8a00,#ff5e3a);color:#fff}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.35);color:#fff}
+.btn-li{background:#0a66c2;color:#fff}
+.btn-gh{background:#24292f;color:#fff;border:1px solid #3d444d}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.stat{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 10px}
+.stat b{display:block;font-size:34px;font-weight:800;color:var(--or);line-height:1.1}
+.stat span{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+
+/* headings */
+.center{text-align:center}
+.eyebrow{display:inline-block;background:linear-gradient(90deg,#4fb58a,#5b8def);color:#08130e;font-weight:800;font-size:12px;letter-spacing:.06em;padding:6px 16px;border-radius:999px;margin-bottom:12px}
+h2{font-size:34px;font-weight:800;color:var(--white);margin-bottom:8px}
+.sub{color:var(--muted);max-width:700px;margin:0 auto 32px}
+
+/* tracks */
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.track{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 16px}
+.track.on{border-color:#2f6b47;background:linear-gradient(180deg,#14201a,var(--card))}
+.track .ic{font-size:40px}
+.track .r{display:block;font-size:21px;font-weight:800;color:var(--white);margin:6px 0 2px}
+.track .a{display:block;font-size:13px;color:var(--muted);margin-bottom:12px}
+.lock{display:inline-block;font-size:12.5px;font-weight:800;padding:5px 12px;border-radius:999px}
+.lock.on{background:#dcfce7;color:#15803d}
+.lock.off{background:#22252c;color:#94a3b8}
+
+/* projects */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px}
+.proj{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--or);border-radius:16px;padding:22px}
+.ptop{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:7px;background:#22252c;color:#cbd5e1}
+.tag-no{background:linear-gradient(90deg,#f26b21,#f5a524);color:#1a0d00;font-weight:800}
+.tag-lvl{background:#1e2a22;color:var(--green)}
+.st-completed{background:#dcfce7;color:#15803d}
+.st-in-progress{background:#fff4d6;color:#b45309}
+.st-upcoming{background:#22252c;color:#94a3b8}
+.ptitle{font-size:20px;font-weight:800;color:var(--white);margin-bottom:6px}
+.pwhy{font-size:14px;color:#aab2c0;margin-bottom:12px}
+.ph{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:6px}
+ul.list{padding-left:18px;margin-bottom:12px}
+ul.list li{font-size:14.5px;margin-bottom:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:7px;background:#1b2233;color:#93c5fd}
+.impact{font-size:13.5px;background:#1c1714;border:1px solid #3a2a1a;border-radius:10px;padding:10px 12px;color:#f3d9bf;margin-bottom:14px}
+.impact b{color:var(--or2)}
+.plinks{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.plink{font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:9px;background:#24292f;border:1px solid #3d444d;color:#fff}
+.plink.live{background:linear-gradient(90deg,#ff8a00,#ff5e3a);border:none}
+.plink.off{background:transparent;border:1.5px dashed #3a3f4b;color:#6b7280;cursor:default}
+
+/* skills */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.sbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.sbox h3{font-size:15px;font-weight:800;color:var(--or);margin-bottom:10px;letter-spacing:.02em}
+.sbox .chips{margin:0}
+.chip-skill{background:#1f2129;color:#e5e7eb;border:1px solid #2f323c}
+
+/* journey */
+.progress{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:22px}
+.prog-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.bar{height:12px;background:#22252c;border-radius:999px;overflow:hidden}
+.fill{height:12px;background:linear-gradient(90deg,#22c55e,#16a34a);border-radius:999px}
+.mods{display:grid;gap:12px}
+.mod{display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-left:5px solid #475569;border-radius:14px;padding:14px 18px}
+.mod.completed{border-left-color:#16a34a}
+.mod.in-progress{border-left-color:#f59e0b}
+.mnum{font-size:12.5px;font-weight:800;letter-spacing:.1em;color:var(--or2);min-width:84px}
+.mname{flex:1 1 260px;font-weight:700;color:var(--white)}
+.mod .chips{flex-basis:100%;margin:0}
+
+/* certs */
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.cert{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.cert b{display:block;color:var(--white);font-size:16px}
+.cert span{color:var(--muted);font-size:14px}
+.cert a{display:inline-block;margin-top:8px;color:var(--or);font-weight:700;font-size:14px}
+
+/* contact + footer */
+.cta{background:linear-gradient(135deg,#0b1324 0%,#13284d 60%,#1d3f73 100%);text-align:center}
+.cta .btns{justify-content:center}
+footer{background:#070d1a;color:#7d8aa3;font-size:13.5px;padding:18px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{color:var(--or)}
+.err{padding:60px 20px;text-align:center;color:#fca5a5;font-size:18px}
+
+@media (max-width:760px){
+  .nav-links{display:none}
+  .hero-grid{grid-template-columns:1fr;text-align:center;gap:24px}
+  .avatar{width:170px;height:170px;margin:0 auto}
+  .btns{justify-content:center}
+  h1{font-size:36px}
+  h2{font-size:26px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .pgrid{grid-template-columns:1fr}
+  section{padding:44px 0}
+}
+@media print{.nav,.btns,.plinks{display:none}section{padding:20px 0}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" id="brand">Portfolio<span>.</span></a>
+    <div class="nav-links">
+      <a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+<main id="app"></main>
+<noscript><p class="err">Please enable JavaScript to view this portfolio.</p></noscript>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  var P = window.PORTFOLIO;
+  var app = document.getElementById('app');
+  if (!P) {
+    app.innerHTML = '<p class="err">⚠️ data.js could not be loaded or has a syntax error.<br>Press F12 → Console to see the line number.</p>';
+    return;
+  }
+
+  // ---------- helpers ----------
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function safeUrl(u) {
+    u = String(u || '').trim();
+    if (/^(https?:\/\/|mailto:)/i.test(u)) return u;
+    if (/^[\w.\/-]+$/.test(u) && u.indexOf('..') === -1) return u; // relative file like assets/resume.pdf
+    return '';
+  }
+  function list(a) { return (a || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join(''); }
+  function chips(a, cls) { return (a || []).map(function (x) { return '<span class="chip ' + (cls || '') + '">' + esc(x) + '</span>'; }).join(''); }
+  var STATUS = {
+    'completed':   { t: '✅ Completed' },
+    'in-progress': { t: '⏳ In Progress' },
+    'upcoming':    { t: '🗓️ Upcoming' }
+  };
+  function st(s) { return STATUS[s] ? s : 'upcoming'; }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  var c = P.contact || {}, b = P.batch || {}, pr = P.progress || {};
+  var mods = P.modules || [], projects = P.projects || [];
+  var modsDone = mods.filter(function (m) { return m.status === 'completed'; }).length;
+  var projDone = projects.filter(function (p) { return p.status === 'completed'; }).length;
+  var photo = safeUrl(P.photo) || ('https://github.com/' + encodeURIComponent(P.github || '') + '.png?size=480');
+  var ghUrl = 'https://github.com/' + encodeURIComponent(P.github || '');
+
+  document.title = (P.name || 'Portfolio') + ' | ' + (P.role || 'Cloud & DevOps Engineer');
+  document.getElementById('brand').innerHTML = esc((P.name || 'Portfolio').split(' ')[0]) + '<span>.</span>';
+
+  function contactBtns() {
+    var h = '';
+    if (safeUrl(c.resume)) h += '<a class="btn btn-main" href="' + esc(safeUrl(c.resume)) + '" target="_blank" rel="noopener">📄 Download Resume</a>';
+    h += '<a class="btn btn-gh" href="' + esc(ghUrl) + '" target="_blank" rel="noopener">🐙 GitHub</a>';
+    if (safeUrl(c.linkedin)) h += '<a class="btn btn-li" href="' + esc(safeUrl(c.linkedin)) + '" target="_blank" rel="noopener">in&nbsp; LinkedIn</a>';
+    if (c.email) h += '<a class="btn btn-ghost" href="mailto:' + esc(c.email) + '">✉️ Email</a>';
+    if (safeUrl(c.instagram)) h += '<a class="btn btn-ghost" href="' + esc(safeUrl(c.instagram)) + '" target="_blank" rel="noopener">📸 Instagram</a>';
+    if (safeUrl(c.youtube)) h += '<a class="btn btn-ghost" href="' + esc(safeUrl(c.youtube)) + '" target="_blank" rel="noopener">▶️ YouTube</a>';
+    return h;
+  }
+
+  // ---------- HERO ----------
+  var html = '<section class="hero" id="top"><div class="wrap"><div class="hero-grid">' +
+    '<img class="avatar" src="' + esc(photo) + '" alt="' + esc(P.name) + '" onerror="this.style.visibility=\'hidden\'">' +
+    '<div>' +
+      (P.openToWork ? '<span class="pill pill-green">🟢 OPEN TO WORK' + (P.lookingFor ? ' · ' + esc(P.lookingFor).toUpperCase() : '') + '</span>' : '') +
+      '<h1>Hi, I\'m <span class="grad">' + esc(P.name) + '</span></h1>' +
+      '<div class="role">' + esc(P.role) + '</div>' +
+      '<div class="tagline">' + esc(P.tagline) + '</div>' +
+      '<div class="loc">📍 ' + esc(P.location) + (b.program ? ' &nbsp;·&nbsp; 🎓 ' + esc(b.program) + (b.number ? ' (Batch ' + esc(b.number) + ')' : '') : '') + '</div>' +
+      '<div class="btns">' + contactBtns() + '</div>' +
+    '</div></div>' +
+    '<div class="stats">' +
+      '<div class="stat"><b>' + modsDone + '/' + mods.length + '</b><span>Modules done</span></div>' +
+      '<div class="stat"><b>' + (pr.practicalsDone || 0) + '+</b><span>Hands-on practicals</span></div>' +
+      '<div class="stat"><b>' + projDone + '/' + projects.length + '</b><span>Projects shipped</span></div>' +
+      '<div class="stat"><b>' + (pr.mockInterviewsDone || 0) + '/' + (pr.mockInterviewsTotal || 8) + '</b><span>Mock interviews</span></div>' +
+    '</div></div></section>';
+
+  // ---------- ABOUT + CAREER TRACKS ----------
+  var tracks = (P.careerTracks || []).map(function (t) {
+    var m = mods.filter(function (x) { return x.id === t.afterModule; })[0];
+    var on = m && m.status === 'completed';
+    return '<div class="track' + (on ? ' on' : '') + '"><div class="ic">' + esc(t.icon) + '</div>' +
+      '<b class="r">' + esc(t.role) + '</b><span class="a">' + esc(t.also) + '</span>' +
+      '<span class="lock ' + (on ? 'on">✅ Job-ready' : 'off">🔒 After Module ' + esc(t.afterModule)) + '</span></div>';
+  }).join('');
+  html += '<section class="alt" id="about"><div class="wrap center">' +
+    '<span class="eyebrow">👋 ABOUT ME</span><h2>Cloud · DevOps · AI</h2>' +
+    '<p class="sub">' + esc(P.about) + '</p>' +
+    (P.currentlyLearning ? '<p class="sub" style="margin-top:-16px">🌱 <b style="color:#fff">Currently learning:</b> ' + esc(P.currentlyLearning) + '</p>' : '') +
+    '<div class="tracks">' + tracks + '</div></div></section>';
+
+  // ---------- PROJECTS ----------
+  var pcards = projects.map(function (p, i) {
+    var s = st(p.status), code = safeUrl(p.code), live = safeUrl(p.live);
+    return '<div class="proj">' +
+      '<div class="ptop"><span class="tag tag-no">PROJECT ' + pad(i + 1) + '</span>' +
+        (p.level ? '<span class="tag tag-lvl">' + esc(p.level) + '</span>' : '') +
+        '<span class="tag st-' + s + '">' + STATUS[s].t + '</span></div>' +
+      '<div class="ptitle">' + esc(p.title) + '</div>' +
+      (p.why ? '<div class="pwhy">' + esc(p.why) + '</div>' : '') +
+      ((p.built || []).length ? '<span class="ph">🛠️ What I built</span><ul class="list">' + list(p.built) + '</ul>' : '') +
+      '<div class="chips">' + chips(p.stack) + '</div>' +
+      (p.impact ? '<div class="impact"><b>📄 Impact:</b> ' + esc(p.impact) + '</div>' : '') +
+      '<div class="plinks">' +
+        (code ? '<a class="plink" href="' + esc(code) + '" target="_blank" rel="noopener">🐙 View Code</a>' : '<span class="plink off">Code coming soon</span>') +
+        (live ? '<a class="plink live" href="' + esc(live) + '" target="_blank" rel="noopener">🚀 Live Demo</a>' : '') +
+      '</div></div>';
+  }).join('');
+  html += '<section id="projects"><div class="wrap"><div class="center"><span class="eyebrow">🏗️ PORTFOLIO</span>' +
+    '<h2>Real-time Projects</h2><p class="sub">Production-style projects with code on GitHub. Each one solves a problem companies face every day.</p></div>' +
+    '<div class="pgrid">' + pcards + '</div></div></section>';
+
+  // ---------- SKILLS ----------
+  var sk = P.skills || {};
+  var sboxes = Object.keys(sk).map(function (k) {
+    return '<div class="sbox"><h3>' + esc(k) + '</h3><div class="chips">' + chips(sk[k], 'chip-skill') + '</div></div>';
+  }).join('');
+  html += '<section class="alt" id="skills"><div class="wrap"><div class="center"><span class="eyebrow">🛠️ TECH STACK</span>' +
+    '<h2>Skills & Tools</h2><p class="sub">Tools I have used hands-on in live practicals and projects.</p></div>' +
+    '<div class="sgrid">' + sboxes + '</div></div></section>';
+
+  // ---------- JOURNEY ----------
+  var pct = mods.length ? Math.round(modsDone * 100 / mods.length) : 0;
+  var mrows = mods.map(function (m) {
+    var s = st(m.status);
+    return '<div class="mod ' + s + '"><span class="mnum">MODULE ' + esc(m.id) + '</span>' +
+      '<span class="mname">' + esc(m.name) + '</span><span class="tag st-' + s + '">' + STATUS[s].t + '</span>' +
+      '<div class="chips">' + chips(m.skills) + '</div></div>';
+  }).join('');
+  html += '<section id="journey"><div class="wrap"><div class="center"><span class="eyebrow">🗺️ LEARNING JOURNEY</span>' +
+    '<h2>' + esc(b.program || 'Bootcamp') + '</h2><p class="sub">' + esc(b.institute ? 'Trained at ' + b.institute : '') +
+    (b.number ? ' · Batch ' + esc(b.number) : '') + ' · 55 live sessions · ' + (pr.practicalsTotal || 36) + ' practicals · 10 projects</p></div>' +
+    '<div class="progress"><div class="prog-top"><b style="color:#fff">Bootcamp progress</b><span>' + modsDone + ' / ' + mods.length + ' modules · ' + pct + '%</span></div>' +
+    '<div class="bar"><div class="fill" style="width:' + pct + '%"></div></div></div>' +
+    '<div class="mods">' + mrows + '</div></div></section>';
+
+  // ---------- CERTIFICATIONS ----------
+  var certs = P.certifications || [];
+  if (certs.length) {
+    html += '<section class="alt" id="certs"><div class="wrap"><div class="center"><span class="eyebrow">📜 CERTIFICATIONS</span><h2>Certifications</h2></div><div class="certs">' +
+      certs.map(function (x) {
+        var l = safeUrl(x.link);
+        return '<div class="cert"><b>' + esc(x.name) + '</b><span>' + esc(x.issuer) + (x.year ? ' · ' + esc(x.year) : '') + '</span>' +
+          (l ? '<br><a href="' + esc(l) + '" target="_blank" rel="noopener">Verify credential →</a>' : '') + '</div>';
+      }).join('') + '</div></div></section>';
+  }
+
+  // ---------- CONTACT ----------
+  html += '<section class="cta" id="contact"><div class="wrap"><h2>Let\'s work together</h2>' +
+    '<p class="sub" style="color:#aebbd0">' + (P.openToWork ? 'I\'m open to ' + esc(P.lookingFor || 'new opportunities') + '. ' : '') + 'Feel free to reach out.</p>' +
+    '<div class="btns">' + contactBtns() + '</div></div></section>';
+
+  html += '<footer><div class="wrap"><span>© ' + new Date().getFullYear() + ' ' + esc(P.name) + '</span>' +
+    '<span>Trained at <a href="' + esc(safeUrl(b.website) || '#') + '" target="_blank" rel="noopener">' + esc(b.institute || 'CloudDevOpsHub') + '</a> · ' +
+    esc(b.program || '') + ' · Deployed with GitHub Actions</span></div></footer>';
+
+  app.innerHTML = html;
+})();
+</script>
+</body>
+</html>
